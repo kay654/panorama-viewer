@@ -1,5 +1,5 @@
-const REVISION = "9fb823d2dacc4a34d45c";
-const FILES = ["assets/index-C504HhYm.css","assets/index-DVnNqPlN.js","assets/viewer-D-XhOqM4.js","icons/192x192.png","icons/512x512.png","index.html","manifest.webmanifest","register-sw.js"];
+const REVISION = "d54383c623cd005bfcaa";
+const FILES = ["assets/index-C504HhYm.css","assets/index-DAL8raVV.js","assets/viewer-VAihj1O_.js","icons/192x192.png","icons/512x512.png","index.html","manifest.webmanifest","register-sw.js"];
 // The Web build provides REVISION and FILES before this script.
 const scope = new URL(self.registration.scope);
 const indexUrl = new URL('index.html', scope);
