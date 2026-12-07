@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Panorama Viewer</title>
+    <script type="module" crossorigin src="./assets/index-DVnNqPlN.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C504HhYm.css">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" type="image/png" href="./icons/192x192.png">
+    <link rel="apple-touch-icon" href="./icons/192x192.png">
+    <meta name="theme-color" content="#14171c">
+    <script type="module" src="./register-sw.js"></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true" width="0" height="0">
+      <symbol id="panorama" viewBox="0 0 56 56">
+        <circle cx="28" cy="28" r="20"/>
+        <ellipse cx="28" cy="28" rx="20" ry="8" transform="rotate(-24 28 28)"/>
+        <circle cx="44.5" cy="18" r="3.15" class="orbit-dot"/>
+      </symbol>
+      <symbol id="folder" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v1M3 18l2.5-7H22l-2.5 7.5a2 2 0 0 1-1.9 1.5H5a2 2 0 0 1-2-2Z"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M4 5v6h6M4.6 10.5a8 8 0 1 1 .4 5.5"/></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+      <symbol id="contract" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="drop" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7Z" fill="currentColor"/></symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" stroke-width="3"/></symbol>
+      <symbol id="volume" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4Zm12 0a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/></symbol>
+      <symbol id="muted" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4Zm12 1 5 5m0-5-5 5"/></symbol>
+    </svg>
+    <main id="app" aria-label="360度メディアビューアー">
+      <div id="viewport" tabindex="0" role="region" aria-label="360度ビュー。矢印キーで見回し、プラスとマイナスでズーム" hidden></div>
+      <section id="empty" aria-label="画像や動画を開く">
+        <div class="hero-icon"><svg aria-hidden="true"><use href="#panorama"/></svg></div>
+        <h1>360度ビューアー</h1>
+        <button id="open-empty" type="button" class="primary" aria-keyshortcuts="Control+O Meta+O">
+          <svg aria-hidden="true"><use href="#folder"/></svg>ファイルを開く
+        </button>
+        <p>または、ここにファイルをドロップ</p>
+        <small>360° JPEG / MOV / MP4</small>
+      </section>
+      <div id="toolbar" aria-label="ビューアー操作" role="group" hidden>
+        <div id="movie-controls" role="group" aria-label="動画操作" hidden>
+          <input id="movie-seek" type="range" min="0" max="0" step="0.05" value="0" aria-label="再生位置">
+          <div class="movie-control-row">
+            <button id="movie-play" type="button" aria-label="再生" title="再生 (Space)" aria-keyshortcuts="Space"><svg aria-hidden="true"><use href="#play"/></svg></button>
+            <span id="movie-time">0:00 / 0:00</span>
+            <span id="movie-status" role="status"></span>
+            <button id="movie-mute" type="button" aria-label="ミュート" title="ミュート (M)" aria-keyshortcuts="M" aria-pressed="false"><svg aria-hidden="true"><use href="#volume"/></svg></button>
+          </div>
+        </div>
+        <div class="view-controls" role="group" aria-label="視点操作">
+        <button id="open-tool" type="button" aria-label="ファイルを開く" title="ファイルを開く (Ctrl+O)" aria-keyshortcuts="Control+O Meta+O"><svg aria-hidden="true"><use href="#folder"/></svg></button>
+        <span class="separator" aria-hidden="true"></span>
+        <button id="zoom-out" type="button" aria-label="縮小" title="縮小 (−)"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+        <button id="zoom-in" type="button" aria-label="拡大" title="拡大 (+)"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+        <button id="reset-view" type="button" aria-label="初期視点に戻す" title="初期視点に戻す (Home)"><svg aria-hidden="true"><use href="#reset"/></svg></button>
+        <span id="fullscreen-separator" class="separator" aria-hidden="true" hidden></span>
+        <button id="fullscreen" type="button" aria-label="全画面表示" aria-pressed="false" title="全画面表示 (F11)" hidden><svg aria-hidden="true"><use href="#expand"/></svg></button>
+        </div>
+      </div>
+      <div class="notifications">
+        <div id="loading" role="status" hidden><span class="spinner" aria-hidden="true"></span><span id="loading-text"></span></div>
+        <div id="notice" hidden>
+          <span id="notice-text" role="alert"></span>
+          <button id="dismiss" type="button" aria-label="メッセージを閉じる" title="閉じる"><svg aria-hidden="true"><use href="#close"/></svg></button>
+        </div>
+      </div>
+      <div id="drop-target" aria-hidden="true" hidden>
+        <svg><use href="#drop"/></svg><span>ドロップしてファイルを開く</span>
+      </div>
+      <input id="file-input" type="file" accept=".jpg,.jpeg,.mov,.mp4" hidden>
+    </main>
+  </body>
+</html>
