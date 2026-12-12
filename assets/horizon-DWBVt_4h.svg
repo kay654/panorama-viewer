@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 112" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#547fa8"/>
+      <stop offset=".58" stop-color="#b9e2f3"/>
+      <stop offset=".8" stop-color="#ffe1ae"/>
+    </linearGradient>
+    <linearGradient id="lake" x2="0" y2="1">
+      <stop stop-color="#92c5dd"/>
+      <stop offset="1" stop-color="#34698c"/>
+    </linearGradient>
+    <path id="frame" d="M29 12Q128 39 227 12V87Q128 115 29 87Z"/>
+    <clipPath id="crop"><use href="#frame"/></clipPath>
+    <path id="pine" d="m0 0-2 6h1l-2 5h1l-2 5h8l-2-5h1l-2-5h1Z"/>
+  </defs>
+  <ellipse cx="128" cy="64" rx="123" ry="29" stroke="#79b6df" stroke-opacity=".45" stroke-dasharray="2 4"/>
+  <g clip-path="url(#crop)">
+    <path fill="url(#sky)" d="M29 12h198v90H29z"/>
+    <circle cx="161" cy="52" r="10" fill="#fff4d5"/>
+    <path fill="#f0f8ff" opacity=".55" d="m60 38 17-2 5-2 14 4zm113-6 13-2 8-4 11 5z"/>
+    <path fill="#7b9db6" d="m29 68 22-19 28 9 22-7 26 12 15-9 13 9 13-3 24-19 35 20v20H29z"/>
+    <path fill="#3e6c8d" d="m29 48 19 10 16-5 19-15 8 8 8-2 23 19 18 8 36-4 19-13 32 13v14H29z"/>
+    <path fill="#d8eaf0" d="m64 53 19-15 8 8 8-2 13 11-14-7-4 5-11-10-9 10 1-5z"/>
+    <path fill="#244964" d="m29 42 17 9 20 4 21 10 21 2 25 8 23-3 24-10 15-2 32-24v44H29z"/>
+    <path fill="url(#lake)" d="M29 75h198v27H29z"/>
+    <path stroke="#ffe8ba" stroke-linecap="round" opacity=".85" d="M151 77h18m-13 3h8m-14 3h14m-8 4h5"/>
+    <path fill="#142f45" d="m29 60 24 8 18 8 32 4-21 3 37 5-90 8zm198-8-21 14-12 11-23 4 28 1-21 7 49 1z"/>
+    <g fill="#142f45">
+      <use href="#pine" x="39" y="50"/><use href="#pine" x="46" y="55"/><use href="#pine" x="55" y="54"/>
+      <use href="#pine" x="61" y="59"/><use href="#pine" x="68" y="62"/>
+      <use href="#pine" x="201" y="58"/><use href="#pine" x="211" y="52"/><use href="#pine" x="218" y="47"/>
+    </g>
+  </g>
+  <use href="#frame" stroke="#d5f1ff" stroke-opacity=".45"/>
+  <path d="M5 64c0 16 55 29 123 29s123-13 123-29" stroke="#c1e6ff" stroke-opacity=".85" stroke-width="1.5"/>
+  <circle cx="128" cy="93" r="3" fill="#e6f7ff"/>
+</svg>
